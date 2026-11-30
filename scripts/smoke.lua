@@ -5,7 +5,7 @@ local function check()
   local plugins = config.plugins
 
   assert(not config.spec.errors or #config.spec.errors == 0, vim.inspect(config.spec.errors))
-  assert(vim.g.colors_name == "oxocarbon", "Oxocarbon did not load")
+  assert(vim.g.colors_name == "cendre", "Cendre did not load")
   assert(vim.g.lazyvim_picker == "telescope", "Telescope is not the active picker")
 
   for _, name in ipairs({ "telescope.nvim", "blink.cmp", "nvim-treesitter", "nvim-lspconfig" }) do
@@ -14,8 +14,8 @@ local function check()
 
   assert(plugins["flutter-tools.nvim"], "Flutter Tools is missing")
 
-  assert((plugins["vim-dadbod-ui"] ~= nil) == features.database, "database feature mismatch")
-  assert((plugins["lazygit.nvim"] ~= nil) == features.lazygit, "LazyGit feature mismatch")
+  assert((plugins["vim-dadbod-ui"] ~= nil) == (features.database == true), "database feature mismatch")
+  assert((plugins["lazygit.nvim"] ~= nil) == (features.lazygit == true), "LazyGit feature mismatch")
 
   local parsers = values(plugins["nvim-treesitter"], "opts", false).ensure_installed
   local seen = {}
@@ -69,8 +69,8 @@ local function check()
     assert(vim.fn.maparg("<leader>e", "n", false, true).desc ~= "Explorer Focus", "Custom Explorer is still active")
   end
 
-  assert((vim.fn.maparg("<leader>D", "n") ~= "") == features.database, "database shortcut mismatch")
-  assert((vim.fn.maparg("<leader>gg", "n") ~= "") == features.lazygit, "LazyGit shortcut mismatch")
+  assert((vim.fn.maparg("<leader>D", "n") ~= "") == (features.database == true), "database shortcut mismatch")
+  assert((vim.fn.maparg("<leader>gg", "n") ~= "") == (features.lazygit == true), "LazyGit shortcut mismatch")
 
   assert(vim.v.errmsg == "", vim.v.errmsg)
   print("Neovim smoke check passed (" .. vim.tbl_count(plugins) .. " plugins)")

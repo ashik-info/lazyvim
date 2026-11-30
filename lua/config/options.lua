@@ -15,3 +15,6 @@ vim.g.lazyvim_ts_lsp = "vtsls"
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
+
+-- Neovim 0.12 ships :TOhtml as an optional package; load it explicitly.
+pcall(vim.cmd.packadd, "nvim.tohtml")

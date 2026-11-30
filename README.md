@@ -44,7 +44,7 @@ The `core`, `editor`, and `languages` directories are imported automatically by 
 
 For a plugin already provided by LazyVim, add a spec with the same plugin name to merge options or keys; its existing load trigger is inherited. Restart Neovim and inspect `:Lazy` after changing specs. Use `:LazyExtras` for supported language or editor bundles instead of repeating an entire bundle locally.
 
-`lua/config/features.lua` currently enables the custom Explorer behavior, database UI, and LazyGit. Set a switch to `false` to omit that local module. `custom_explorer = false` restores LazyVim's default Snacks Explorer keys and layout. `explorer_open_on_start` controls the automatic sidebar when customization is enabled. Telescope remains the main LazyVim picker, while Snacks provides the file explorer.
+`lua/config/features.lua` currently enables the custom Explorer behavior and LazyGit. The database UI is off by default; set `database = true` there (and run `:Lazy sync`) to install it and enable `<leader>D`. Set a switch to `false` to omit that local module. `custom_explorer = false` restores LazyVim's default Snacks Explorer keys and layout. `explorer_open_on_start` controls the automatic sidebar when customization is enabled. Telescope remains the main LazyVim picker, while Snacks provides the file explorer.
 
 ## Local shortcuts
 
@@ -54,7 +54,7 @@ For a plugin already provided by LazyVim, add a spec with the same plugin name t
 | `<leader>E` | Toggle Snacks Explorer. |
 | `<leader>fp` | Find files in the plugin installation directory. |
 | `<leader>gg` | Open LazyGit. |
-| `<leader>D` | Toggle the database UI. |
+| `<leader>D` | Toggle the database UI (only when `database = true`). |
 
 The explorer also opens after startup without taking editor focus. For the remaining shortcuts and defaults, see [LazyVim's keymap documentation](https://lazyvim.github.io/keymaps).
 

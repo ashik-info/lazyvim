@@ -63,12 +63,13 @@ require("lazy").setup({
     rtp = {
       disabled_plugins = {
         "gzip",
-        "matchit",
-        -- "matchparen",
-        -- "netrwPlugin",
-        -- "tarPlugin",
-        -- "tohtml",
-        -- "tutor",
+        -- Keep these built-ins enabled:
+        --   matchit     `%` jumps between HTML tags and if/else/end blocks
+        --   matchparen  highlights the bracket matching the one under the cursor
+        --   netrwPlugin :Explore and scp:// / sftp:// editing; directory fallback
+        --   tarPlugin   browse .tar archives instead of raw binary
+        --   tohtml      :TOhtml (Neovim 0.12+ loads it via packadd in options.lua)
+        --   tutor       :Tutor
         "zipPlugin",
       },
     },
