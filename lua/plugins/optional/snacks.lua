@@ -28,6 +28,8 @@ return {
               preset = "sidebar",
               -- The sidebar preset defaults to 40 columns; keep it 15% narrower.
               layout = {
+                -- Dock the Explorer on the right side of the editor.
+                position = "right",
                 width = 35,
                 min_width = 35,
               },
