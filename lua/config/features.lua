@@ -2,6 +2,6 @@
 return {
   custom_explorer = true,
   explorer_open_on_start = true,
-  database = true,
+  -- database = true,
   lazygit = true,
 }
